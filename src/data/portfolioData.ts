@@ -77,15 +77,15 @@ export const PROFILE = {
   summaryBn:
     'নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়ের (NSTU) সফটওয়্যার ইঞ্জিনিয়ারিংয়ের শিক্ষার্থী। Flutter, Dart, Node.js, Supabase, Firebase এবং PostgreSQL নিয়ে ক্লিন আর্কিটেকচারে প্র্যাকটিক্যাল মোবাইল ও ফুল-স্ট্যাক অ্যাপ তৈরি করছি।',
   roles: [
+    'Mobile Application Developer',
     'Flutter App Developer',
-    'Full-Stack Engineer',
-    'Node.js & Supabase Builder',
+    'Full-Stack Developer',
     'Competitive Programmer',
   ],
   rolesBn: [
+    'মোবাইল অ্যাপ্লিকেশন ডেভেলপার',
     'ফ্লাটার অ্যাপ ডেভেলপার',
-    'ফুল-স্ট্যাক ইঞ্জিনিয়ার',
-    'ব্যাকএন্ড ও ডাটাবেজ বিল্ডার',
+    'ফুল-স্ট্যাক ডেভেলপার',
     'কম্পিটিটিভ প্রোগ্রামার',
   ],
 };
@@ -295,21 +295,4 @@ export const COURSEWORK = [
   'Operating Systems',
   'Computer Networks',
   'Software Requirements Engg.',
-];
-
-export const REFERENCES = [
-  {
-    name: 'Md. Iftekhar Alam Efat',
-    role: 'Assistant Professor',
-    roleBn: 'সহকারী অধ্যাপক',
-    dept: 'Institute of Information Technology, NSTU',
-    email: 'iftekhar.iit@nstu.edu.bd',
-  },
-  {
-    name: 'Nazmun Nahar',
-    role: 'Assistant Professor',
-    roleBn: 'সহকারী অধ্যাপক',
-    dept: 'Institute of Information Technology, NSTU',
-    email: 'nazmun@nstu.edu.bd',
-  },
 ];

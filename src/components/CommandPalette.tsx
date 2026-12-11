@@ -61,7 +61,7 @@ export function CommandPalette({
       run: () => document.getElementById('honors')?.scrollIntoView({ behavior: 'smooth' }),
     },
     {
-      label: lang === 'en' ? 'Go to Education & References' : 'শিক্ষা ও রেফারেন্স',
+      label: lang === 'en' ? 'Go to Education' : 'শিক্ষাগত যোগ্যতা',
       group: 'Navigation',
       run: () => document.getElementById('education')?.scrollIntoView({ behavior: 'smooth' }),
     },

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { BookOpen, GraduationCap, Mail, UserCheck } from 'lucide-react';
-import { COURSEWORK, PROFILE, REFERENCES, type Lang } from '../data/portfolioData';
+import { BookOpen, GraduationCap } from 'lucide-react';
+import { COURSEWORK, PROFILE, type Lang } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 
 interface EducationSectionProps {
@@ -18,11 +18,11 @@ export function EducationSection({ lang }: EducationSectionProps) {
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           eyebrow={lang === 'en' ? 'EDUCATION' : 'শিক্ষাগত যোগ্যতা'}
-          title={lang === 'en' ? 'Education' : 'শিক্ষা ও রেফারেন্স'}
+          title={lang === 'en' ? 'Education' : 'শিক্ষাগত যোগ্যতা'}
           subtitle={
             lang === 'en'
-              ? 'Academic foundation, CGPA standing, core coursework, and faculty references'
-              : 'একাডেমিক ভিত্তি, CGPA অবস্থান, মূল কোর্সওয়ার্ক এবং শিক্ষক রেফারেন্স'
+              ? 'Academic foundation, standing, and core software engineering coursework'
+              : 'একাডেমিক ভিত্তি, CGPA অবস্থান এবং মূল সফটওয়্যার ইঞ্জিনিয়ারিং কোর্সওয়ার্ক'
           }
         />
 
@@ -205,46 +205,6 @@ export function EducationSection({ lang }: EducationSectionProps) {
               </p>
             </div>
           </motion.div>
-        </div>
-
-        {/* Academic References from CV */}
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
-          {REFERENCES.map((ref, idx) => (
-            <motion.div
-              key={ref.email}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="glass-card glass-card-hover flex items-center justify-between gap-4 rounded-2xl p-5"
-            >
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal-400/30 bg-teal-500/10 text-teal-400">
-                  <UserCheck className="h-4.5 w-4.5" />
-                </div>
-                <div>
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                    {lang === 'en' ? 'ACADEMIC REFERENCE' : 'একাডেমিক রেফারেন্স'}
-                  </p>
-                  <h4 className="font-display mt-0.5 text-base font-bold text-slate-900 dark:text-white">
-                    {ref.name}
-                  </h4>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
-                    {lang === 'en' ? ref.role : ref.roleBn} · {ref.dept}
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href={`mailto:${ref.email}`}
-                title={`Email ${ref.name}`}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-2 text-xs font-medium text-slate-700 transition hover:border-orange-500/40 hover:text-orange-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
-              >
-                <Mail className="h-3.5 w-3.5 text-orange-500" />
-                <span className="hidden sm:inline">{ref.email}</span>
-              </a>
-            </motion.div>
-          ))}
         </div>
       </div>
     </section>

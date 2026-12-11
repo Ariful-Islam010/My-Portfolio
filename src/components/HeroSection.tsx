@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowDown,
   Download,
@@ -21,36 +21,19 @@ interface HeroSectionProps {
 export function HeroSection({ lang, onOpenAi }: HeroSectionProps) {
   const roles = lang === 'en' ? PROFILE.roles : PROFILE.rolesBn;
   const [roleIndex, setRoleIndex] = useState(0);
-  const [typedText, setTypedText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    setTypedText('');
-    setIsDeleting(false);
     setRoleIndex(0);
   }, [lang]);
 
   useEffect(() => {
-    const currentRole = roles[roleIndex % roles.length];
-    let timeout: ReturnType<typeof setTimeout>;
-
-    if (!isDeleting && typedText.length < currentRole.length) {
-      timeout = setTimeout(() => {
-        setTypedText(currentRole.slice(0, typedText.length + 1));
-      }, 65);
-    } else if (!isDeleting && typedText.length === currentRole.length) {
-      timeout = setTimeout(() => setIsDeleting(true), 1700);
-    } else if (isDeleting && typedText.length > 0) {
-      timeout = setTimeout(() => {
-        setTypedText(currentRole.slice(0, typedText.length - 1));
-      }, 36);
-    } else {
-      setIsDeleting(false);
+    const interval = setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % roles.length);
-    }
+    }, 2600);
+    return () => clearInterval(interval);
+  }, [roles.length]);
 
-    return () => clearTimeout(timeout);
-  }, [typedText, isDeleting, roleIndex, roles]);
+  const currentRole = roles[roleIndex % roles.length];
 
   return (
     <section
@@ -90,13 +73,27 @@ export function HeroSection({ lang, onOpenAi }: HeroSectionProps) {
             <span className="text-orange-500">.</span>
           </h1>
 
-          {/* Typing Role Line */}
-          <div className="mt-4 flex items-center gap-2.5 text-xl font-semibold sm:text-2xl">
+          {/* Up-Down Animated Role Line */}
+          <div className="mt-4 flex h-11 items-center gap-2.5 text-xl font-semibold sm:text-2xl">
             <Terminal className="h-5 w-5 shrink-0 text-teal-400" />
-            <span className="bg-gradient-to-r from-orange-500 via-amber-400 to-teal-400 bg-clip-text text-transparent">
-              {typedText}
-            </span>
-            <span className="inline-block h-6 w-[2.5px] animate-pulse bg-orange-500" />
+            <motion.div
+              animate={{ y: [0, -4, 0] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+              className="relative flex h-10 items-center overflow-hidden"
+            >
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={`${lang}-${currentRole}`}
+                  initial={{ opacity: 0, y: 22 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -22 }}
+                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                  className="inline-block bg-gradient-to-r from-orange-500 via-amber-400 to-teal-400 bg-clip-text text-transparent"
+                >
+                  {currentRole}
+                </motion.span>
+              </AnimatePresence>
+            </motion.div>
           </div>
 
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
